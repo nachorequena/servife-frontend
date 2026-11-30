@@ -1,5 +1,6 @@
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, type CompositeNavigationProp } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -21,7 +22,7 @@ import {
   desdeHaceMeses,
   type MesesDePeriodo,
 } from '../../components/graficos';
-import type { GestorTabsParams } from '../../navigation/tipos';
+import type { GestorStackParams, GestorTabsParams } from '../../navigation/tipos';
 import { useSesion } from '../../store/sesion';
 import { colores, espaciado, radios, tamanios, tipografia } from '../../theme';
 import { formatearFechaLarga, haceCuanto } from '../../utils/formato';
@@ -38,11 +39,14 @@ interface Datos {
  * Dashboard del gestor · CU12, CU14 · E9 y E5. Saludo con el nombre y la fecha; arriba los contadores en
  * tarjetas con ícono (servicios activos, solicitudes sin responder y validaciones pendientes, que lleva a
  * Validaciones), las validaciones más viejas y, abajo, la actividad del período (E9b): trabajo por servicio, por
- * mes, por estado y prestadores con más trabajos. Sin "Incidencias recientes" (D05). Esqueletos mientras
- * carga; se recarga al enfocar y con pull-to-refresh.
+ * mes, por estado, prestadores con más trabajos, clientes con más solicitudes y el acceso a Trabajo por prestador
+ * (D46). Sin "Incidencias recientes" (D05). Esqueletos mientras carga; se recarga al enfocar y con pull-to-refresh.
  */
 export function DashboardScreen() {
-  const navigation = useNavigation<BottomTabNavigationProp<GestorTabsParams>>();
+  const navigation =
+    useNavigation<
+      CompositeNavigationProp<BottomTabNavigationProp<GestorTabsParams>, NativeStackNavigationProp<GestorStackParams>>
+    >();
   const { sesion } = useSesion();
   const nombre = sesion?.usuario.nombreApellido.split(' ')[0] ?? '';
   const [datos, setDatos] = useState<Datos | null>(null);
@@ -202,11 +206,16 @@ export function DashboardScreen() {
       ) : (
         <GraficosDelPeriodo detalle={detalle} />
       )}
+      <Button
+        etiqueta="Ver trabajo por prestador"
+        variante="secundario"
+        onPress={() => navigation.navigate('TrabajoPorPrestador')}
+      />
     </ScrollView>
   );
 }
 
-/** Los cuatro gráficos de E9b, cada uno en su tarjeta con título. */
+/** Los cinco gráficos de E9b, cada uno en su tarjeta con título. */
 function GraficosDelPeriodo({ detalle }: { detalle: MetricasDetalle }) {
   return (
     <View style={estilos.graficos}>
@@ -241,6 +250,13 @@ function GraficosDelPeriodo({ detalle }: { detalle: MetricasDetalle }) {
           testID="top-prestadores"
           vacio="Ningún prestador terminó trabajos en este período."
           barras={detalle.topPrestadores.map((p, i) => ({ clave: `${i}-${p.nombre}`, etiqueta: p.nombre, valor: p.cantidad }))}
+        />
+      </TarjetaDeGrafico>
+      <TarjetaDeGrafico titulo="Clientes con más solicitudes">
+        <BarrasHorizontales
+          testID="por-cliente"
+          vacio="Todavía no hay solicitudes en este período."
+          barras={detalle.porCliente.map((c, i) => ({ clave: `${i}-${c.nombre}`, etiqueta: c.nombre, valor: c.cantidad }))}
         />
       </TarjetaDeGrafico>
     </View>

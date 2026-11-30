@@ -78,5 +78,7 @@ export type GestorStackParams = {
   FormularioUsuario: { usuario?: UsuarioAdmin };
   /** Expediente de validación de un prestador (E8, D01). rubro y requiereMatricula vienen de E5, para avisar lo que falta. */
   Expediente: { uuidPrestador: string; nombreApellido: string; rubro?: string; requiereMatricula?: boolean };
+  /** Trabajo por prestador y por servicio (E9c, D46). Se entra desde el Dashboard. */
+  TrabajoPorPrestador: undefined;
   Avisos: undefined;
 };

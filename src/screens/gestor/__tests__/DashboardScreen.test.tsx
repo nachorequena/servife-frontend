@@ -48,6 +48,7 @@ const DETALLE: MetricasDetalle = {
     { mes: '2026-11', cantidad: 4 },
   ],
   topPrestadores: [{ nombre: 'Pedro Gas', cantidad: 3 }],
+  porCliente: [{ nombre: 'Ana Cliente', cantidad: 6 }],
 };
 
 function pendiente(n: number): PrestadorPendiente {
@@ -158,6 +159,13 @@ describe('DashboardScreen', () => {
       expect(screen.getByLabelText('Finalizada: 4')).toBeOnTheScreen();
       expect(screen.getByLabelText('Pedro Gas: 3')).toBeOnTheScreen();
       expect(screen.getByTestId('por-mes').props.accessibilityLabel).toBe('Solicitudes por mes. oct 26: 3, nov 26: 4');
+    });
+
+    it('muestra los clientes con más solicitudes y lleva a Trabajo por prestador', async () => {
+      await renderPantalla(<DashboardScreen />);
+      expect(await screen.findByLabelText('Ana Cliente: 6')).toBeOnTheScreen();
+      await fireEvent.press(screen.getByRole('button', { name: 'Ver trabajo por prestador' }));
+      expect(mockNavigate).toHaveBeenCalledWith('TrabajoPorPrestador');
     });
 
     it('pide los últimos 6 meses y al elegir otro período vuelve a pedir', async () => {

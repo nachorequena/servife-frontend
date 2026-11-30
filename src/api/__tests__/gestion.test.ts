@@ -3,6 +3,7 @@ import {
   cambiarEstadoDeUsuario,
   crearGestor,
   eliminarUsuario,
+  listarTrabajoPorPrestador,
   listarUsuarios,
   listarValidacionesPendientes,
   obtenerMetricas,
@@ -33,6 +34,13 @@ describe('api/gestion (validaciones)', () => {
     expect(init.method).toBe('GET');
     expect(url).toMatch(/\/admin\/validaciones\?page=0&size=20$/);
     expect(init.headers.Authorization).toBe('Bearer access-1');
+  });
+
+  it('E9c listarTrabajoPorPrestador: GET con período y página', async () => {
+    await listarTrabajoPorPrestador({ desde: '2026-06-01' }, { page: 1, size: 20 });
+    const { url, init } = ultimaLlamada();
+    expect(init.method).toBe('GET');
+    expect(url).toMatch(/\/admin\/metricas\/prestadores\?desde=2026-06-01&page=1&size=20$/);
   });
 
   it('E6 validarPrestador: PATCH con decision y motivo', async () => {

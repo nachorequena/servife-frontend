@@ -9,6 +9,7 @@ import { FormularioTipoServicio } from '../screens/gestor/FormularioTipoServicio
 import { FormularioUsuario } from '../screens/gestor/FormularioUsuario';
 import { PerfilGestorScreen } from '../screens/gestor/PerfilGestorScreen';
 import { ServiciosScreen } from '../screens/gestor/ServiciosScreen';
+import { TrabajoPorPrestadorScreen } from '../screens/gestor/TrabajoPorPrestadorScreen';
 import { UsuariosScreen } from '../screens/gestor/UsuariosScreen';
 import { ValidacionesScreen } from '../screens/gestor/ValidacionesScreen';
 import { colores } from '../theme';
@@ -49,6 +50,7 @@ export function GestorNavigator() {
         options={({ route }) => ({ title: route.params?.usuario ? 'Editar usuario' : 'Nuevo gestor' })}
       />
       <Stack.Screen name="Expediente" component={ExpedienteScreen} options={{ title: 'Expediente de validación' }} />
+      <Stack.Screen name="TrabajoPorPrestador" component={TrabajoPorPrestadorScreen} options={{ title: 'Trabajo por prestador' }} />
       <Stack.Screen name="Avisos" component={AvisosScreen} options={{ title: 'Avisos' }} />
     </Stack.Navigator>
   );
