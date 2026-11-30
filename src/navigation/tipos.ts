@@ -63,13 +63,15 @@ export type PrestadorStackParams = {
 
 /**
  * D04 no enumera las tabs del gestor: Dashboard, Validaciones y Perfil son las del prototipo de Figma;
- * Servicios (CU13) y Usuarios (CU12) se sumaron sin maqueta. Pendientes de confirmar.
+ * Servicios (CU13), Usuarios (CU12) y Registros (actividad y logs técnicos, D50) se sumaron sin maqueta.
+ * Pendientes de confirmar.
  */
 export type GestorTabsParams = {
   Dashboard: undefined;
   Validaciones: undefined;
   Usuarios: undefined;
   Servicios: undefined;
+  Registros: undefined;
   Perfil: undefined;
 };
 
@@ -82,7 +84,5 @@ export type GestorStackParams = {
   Expediente: { uuidPrestador: string; nombreApellido: string; rubro?: string; requiereMatricula?: boolean };
   /** Trabajo por prestador y por servicio (E9c, D46). Se entra desde el Dashboard. */
   TrabajoPorPrestador: undefined;
-  /** Registro de actividad (E17, D47). Se entra desde Perfil. */
-  RegistroDeActividad: undefined;
   Avisos: undefined;
 };

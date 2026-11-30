@@ -4,6 +4,7 @@ import {
   crearGestor,
   eliminarUsuario,
   listarAuditoria,
+  listarLogsTecnicos,
   listarTrabajoPorPrestador,
   listarUsuarios,
   listarValidacionesPendientes,
@@ -49,6 +50,19 @@ describe('api/gestion (validaciones)', () => {
     const { url, init } = ultimaLlamada();
     expect(init.method).toBe('GET');
     expect(url).toMatch(/\/admin\/auditoria\?accion=INGRESO&page=0&size=20$/);
+  });
+
+  it('E17 listarAuditoria: GET con rol, texto y fechas', async () => {
+    await listarAuditoria({ rol: 'CLIENTE', texto: 'ana pé', desde: '2026-11-01', hasta: '2026-11-30' });
+    const { url } = ultimaLlamada();
+    expect(url).toMatch(/\/admin\/auditoria\?rol=CLIENTE&texto=ana%20p%C3%A9&desde=2026-11-01&hasta=2026-11-30$/);
+  });
+
+  it('E18 listarLogsTecnicos: GET con nivel, texto y página', async () => {
+    await listarLogsTecnicos({ nivel: 'ERROR', texto: 'smtp' }, { page: 1, size: 20 });
+    const { url, init } = ultimaLlamada();
+    expect(init.method).toBe('GET');
+    expect(url).toMatch(/\/admin\/logs\?nivel=ERROR&texto=smtp&page=1&size=20$/);
   });
 
   it('E6 validarPrestador: PATCH con decision y motivo', async () => {

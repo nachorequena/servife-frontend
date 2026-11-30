@@ -79,6 +79,7 @@ describe('navegación por rol', () => {
     for (const tab of ['Inicio', 'Mensajes', 'Historial', 'Perfil']) {
       expect(await screen.findByRole('button', { name: new RegExp(`^${tab}`) })).toBeTruthy();
     }
+    expect(screen.queryByRole('button', { name: /^Registros/ })).toBeNull();
   });
 
   it('el prestador ve Dashboard, Solicitudes, Mensajes, Trabajos y Perfil', async () => {
@@ -86,11 +87,12 @@ describe('navegación por rol', () => {
     for (const tab of ['Dashboard', 'Solicitudes', 'Mensajes', 'Trabajos', 'Perfil']) {
       expect(await screen.findByRole('button', { name: new RegExp(`^${tab}`) })).toBeTruthy();
     }
+    expect(screen.queryByRole('button', { name: /^Registros/ })).toBeNull();
   });
 
-  it('el gestor ve Dashboard, Validaciones, Usuarios, Servicios y Perfil', async () => {
+  it('el gestor ve Dashboard, Validaciones, Usuarios, Servicios, Registros y Perfil', async () => {
     await entrarComo('GESTOR');
-    for (const tab of ['Dashboard', 'Validaciones', 'Usuarios', 'Servicios', 'Perfil']) {
+    for (const tab of ['Dashboard', 'Validaciones', 'Usuarios', 'Servicios', 'Registros', 'Perfil']) {
       expect(await screen.findByRole('button', { name: new RegExp(`^${tab}`) })).toBeTruthy();
     }
   });
