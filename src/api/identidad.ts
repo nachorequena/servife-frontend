@@ -20,6 +20,8 @@ export interface Usuario {
   direccion: string | null;
   fecNacimiento: string | null;
   estadoValidacion: EstadoValidacion | null;
+  /** false solo en la respuesta de A1 cuando falta verificar el correo (D49). */
+  correoVerificado?: boolean;
 }
 
 /** Respuesta de A2 y A3: el par de tokens más el rol de la cuenta. */
@@ -53,6 +55,14 @@ export const recuperarContrasenia = (cuerpo: { email: string }) =>
 /** A9 · POST /auth/recuperar/confirmar · CU02. Valida el código y fija la contraseña nueva. */
 export const confirmarRecuperacion = (cuerpo: { email: string; codigo: string; contraseniaNueva: string }) =>
   pedir<void>('/auth/recuperar/confirmar', { metodo: 'POST', cuerpo, publico: true });
+
+/** A15 · POST /auth/verificar · CU01. Verifica el correo con el código recibido (D49). 400 CODIGO_INVALIDO. */
+export const verificarCorreo = (cuerpo: { email: string; codigo: string }) =>
+  pedir<void>('/auth/verificar', { metodo: 'POST', cuerpo, publico: true });
+
+/** A16 · POST /auth/verificar/reenviar · CU01. Manda otro código; responde igual exista o no la cuenta. */
+export const reenviarCodigoDeVerificacion = (cuerpo: { email: string }) =>
+  pedir<void>('/auth/verificar/reenviar', { metodo: 'POST', cuerpo, publico: true });
 
 /** A6 · PUT /usuarios/me · CU03. */
 export const actualizarMiUsuario = (cuerpo: {

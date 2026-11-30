@@ -90,6 +90,14 @@ describe('IngresarScreen', () => {
     expect(await screen.findByText('Tu cuenta está suspendida.')).toBeTruthy();
   });
 
+  it('con el correo sin verificar lleva a Verificar correo (D49)', async () => {
+    navigation.navigate.mockReset();
+    mockIngresar.mockRejectedValue(new ApiError(403, 'CORREO_SIN_VERIFICAR', 'Todavía no verificaste tu correo.'));
+    await montar();
+    await completar('ana@mail.com', 'Clave123');
+    expect(navigation.navigate).toHaveBeenCalledWith('VerificarCorreo', { email: 'ana@mail.com' });
+  });
+
   it('los errores de validación van debajo de cada campo', async () => {
     mockIngresar.mockRejectedValue(
       new ApiError(400, 'VALIDACION', 'Datos inválidos.', [{ campo: 'email', detalle: 'Correo inválido.' }]),

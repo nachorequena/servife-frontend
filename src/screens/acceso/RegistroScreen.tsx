@@ -23,7 +23,8 @@ const AVISOS: Record<RolRegistrable, string> = {
 /**
  * Registro de cliente o prestador · CU01 · A1, B1. Una sola pantalla con selector de rol;
  * el prestador elige además el tipo de servicio (lista de B1). Valida contraseña y tipo antes de enviar.
- * Con el correo de una cuenta del otro rol y la misma contraseña, crea la segunda cuenta (D43).
+ * Con el correo de una cuenta del otro rol y la misma contraseña, crea la segunda cuenta (D43). Si falta
+ * verificar el correo sigue a Verificar correo (D49).
  */
 export function RegistroScreen({ navigation }: Props) {
   const [rol, setRol] = useState<RolRegistrable>('CLIENTE');
@@ -63,14 +64,19 @@ export function RegistroScreen({ navigation }: Props) {
 
     setEnviando(true);
     try {
-      await registrar({
+      const cuenta = await registrar({
         rol,
         nombreApellido,
         email,
         contrasenia,
         ...(rol === 'PRESTADOR' ? { idTipoServicio } : {}),
       });
-      navigation.popTo('Ingresar', { aviso: AVISOS[rol] });
+      // D49: sin verificar el correo no se ingresa. La segunda cuenta del mismo correo ya viene verificada.
+      if (cuenta?.correoVerificado === false) {
+        navigation.navigate('VerificarCorreo', { email: email.trim(), aviso: AVISOS[rol] });
+      } else {
+        navigation.popTo('Ingresar', { aviso: AVISOS[rol] });
+      }
     } catch (e) {
       if (e instanceof ApiError) {
         setError(e);

@@ -23,7 +23,8 @@ interface Eleccion {
 /**
  * Inicio de sesión · CU02 · A2, A4. Es la primera pantalla de la app: un único login para los tres
  * roles, que lleva a la navegación del rol de la cuenta. Si el email tiene cuenta de cliente y de
- * prestador, pregunta con cuál ingresar (409 ELEGIR_ROL, D43).
+ * prestador, pregunta con cuál ingresar (409 ELEGIR_ROL, D43). Si falta verificar el correo (403
+ * CORREO_SIN_VERIFICAR, D49), lleva a Verificar correo.
  * Los errores de campo (400) van bajo cada Input; credenciales inválidas o cuenta suspendida, bajo el botón.
  * Si la sesión se cerró porque el gestor suspendió la cuenta, muestra el aviso arriba.
  * Si el teléfono lo permite, ofrece ingresar con huella (api/huella.ts): sin cambios en el backend,
@@ -75,6 +76,9 @@ export function IngresarScreen({ navigation, route }: Props) {
     } catch (e) {
       if (e instanceof ApiError && e.codigo === 'ELEGIR_ROL') {
         setEleccion({ correo, clave, deHuella });
+      } else if (e instanceof ApiError && e.codigo === 'CORREO_SIN_VERIFICAR') {
+        setEleccion(null);
+        navigation.navigate('VerificarCorreo', { email: correo.trim() });
       } else if (deHuella && e instanceof ApiError && e.status === 401) {
         await olvidarHuella();
         setCorreoGuardado(null);
