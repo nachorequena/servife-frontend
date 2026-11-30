@@ -198,11 +198,26 @@ export interface MetricasDetalle {
   porEstado: ConteoPorNombre[];
   porMes: ConteoPorMes[];
   topPrestadores: ConteoPorNombre[];
+  /** Los 5 clientes con más solicitudes (D46). */
+  porCliente: ConteoPorNombre[];
 }
 
 /** E9b · GET /admin/metricas/detalle · CU12 · Gestor. Gráficos del dashboard para un período (máximo 24 meses). */
 export const obtenerMetricasDetalle = (periodo: Periodo = {}) =>
   pedir<MetricasDetalle>('/admin/metricas/detalle', { consulta: { ...periodo } });
+
+/** Trabajo de un prestador en el período, con su desglose por tipo de servicio (E9c). */
+export interface TrabajoDePrestador {
+  uuid: string;
+  nombre: string;
+  solicitudes: number;
+  realizados: number;
+  porServicio: ConteoPorServicio[];
+}
+
+/** E9c · GET /admin/metricas/prestadores · CU12 · Gestor. De más a menos solicitudes, paginado (D46). */
+export const listarTrabajoPorPrestador = (periodo: Periodo = {}, pagina: ParametrosDePagina = {}) =>
+  pedir<Pagina<TrabajoDePrestador>>('/admin/metricas/prestadores', { consulta: { ...periodo, ...pagina } });
 
 /** Respuesta de E16. porCliente: los 5 clientes con más solicitudes; valoracionPromedio null si todavía no tiene. */
 export interface MetricasDePrestador {
