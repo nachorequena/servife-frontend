@@ -8,6 +8,7 @@ import { ExpedienteScreen } from '../screens/gestor/ExpedienteScreen';
 import { FormularioTipoServicio } from '../screens/gestor/FormularioTipoServicio';
 import { FormularioUsuario } from '../screens/gestor/FormularioUsuario';
 import { PerfilGestorScreen } from '../screens/gestor/PerfilGestorScreen';
+import { RegistroDeActividadScreen } from '../screens/gestor/RegistroDeActividadScreen';
 import { ServiciosScreen } from '../screens/gestor/ServiciosScreen';
 import { TrabajoPorPrestadorScreen } from '../screens/gestor/TrabajoPorPrestadorScreen';
 import { UsuariosScreen } from '../screens/gestor/UsuariosScreen';
@@ -51,6 +52,7 @@ export function GestorNavigator() {
       />
       <Stack.Screen name="Expediente" component={ExpedienteScreen} options={{ title: 'Expediente de validación' }} />
       <Stack.Screen name="TrabajoPorPrestador" component={TrabajoPorPrestadorScreen} options={{ title: 'Trabajo por prestador' }} />
+      <Stack.Screen name="RegistroDeActividad" component={RegistroDeActividadScreen} options={{ title: 'Registro de actividad' }} />
       <Stack.Screen name="Avisos" component={AvisosScreen} options={{ title: 'Avisos' }} />
     </Stack.Navigator>
   );
