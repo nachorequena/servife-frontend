@@ -3,6 +3,7 @@ import {
   cambiarEstadoDeUsuario,
   crearGestor,
   eliminarUsuario,
+  listarAuditoria,
   listarTrabajoPorPrestador,
   listarUsuarios,
   listarValidacionesPendientes,
@@ -41,6 +42,13 @@ describe('api/gestion (validaciones)', () => {
     const { url, init } = ultimaLlamada();
     expect(init.method).toBe('GET');
     expect(url).toMatch(/\/admin\/metricas\/prestadores\?desde=2026-06-01&page=1&size=20$/);
+  });
+
+  it('E17 listarAuditoria: GET con acción y página', async () => {
+    await listarAuditoria({ accion: 'INGRESO' }, { page: 0, size: 20 });
+    const { url, init } = ultimaLlamada();
+    expect(init.method).toBe('GET');
+    expect(url).toMatch(/\/admin\/auditoria\?accion=INGRESO&page=0&size=20$/);
   });
 
   it('E6 validarPrestador: PATCH con decision y motivo', async () => {

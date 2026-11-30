@@ -219,6 +219,41 @@ export interface TrabajoDePrestador {
 export const listarTrabajoPorPrestador = (periodo: Periodo = {}, pagina: ParametrosDePagina = {}) =>
   pedir<Pagina<TrabajoDePrestador>>('/admin/metricas/prestadores', { consulta: { ...periodo, ...pagina } });
 
+/** Acciones del registro de actividad (D47). */
+export const ACCIONES_DE_AUDITORIA = [
+  'INGRESO',
+  'GESTOR_CREADO',
+  'USUARIO_EDITADO',
+  'USUARIO_SUSPENDIDO',
+  'USUARIO_REACTIVADO',
+  'USUARIO_DADO_DE_BAJA',
+  'PRESTADOR_APROBADO',
+  'PRESTADOR_RECHAZADO',
+  'SERVICIO_CREADO',
+  'SERVICIO_EDITADO',
+  'SERVICIO_DADO_DE_BAJA',
+  'SOLICITUD_CREADA',
+  'SOLICITUD_ESTADO',
+] as const;
+export type AccionDeAuditoria = (typeof ACCIONES_DE_AUDITORIA)[number];
+
+/** Un registro de actividad (E17). Los tres datos del actor son null si no hubo usuario identificado. */
+export interface RegistroDeAuditoria {
+  uuid: string;
+  creadoEn: string;
+  accion: AccionDeAuditoria;
+  entidad: 'USUARIO' | 'TIPO_SERVICIO' | 'SOLICITUD';
+  entidadUuid: string;
+  detalle: string | null;
+  actorUuid: string | null;
+  actorRol: RolDeUsuario | null;
+  actorNombre: string | null;
+}
+
+/** E17 · GET /admin/auditoria · CU12 · Gestor. Lo más nuevo primero, paginado (D47). Sin accion, todas. */
+export const listarAuditoria = (filtro: { accion?: AccionDeAuditoria } = {}, pagina: ParametrosDePagina = {}) =>
+  pedir<Pagina<RegistroDeAuditoria>>('/admin/auditoria', { consulta: { ...filtro, ...pagina } });
+
 /** Respuesta de E16. porCliente: los 5 clientes con más solicitudes; valoracionPromedio null si todavía no tiene. */
 export interface MetricasDePrestador {
   desde: string;

@@ -80,5 +80,7 @@ export type GestorStackParams = {
   Expediente: { uuidPrestador: string; nombreApellido: string; rubro?: string; requiereMatricula?: boolean };
   /** Trabajo por prestador y por servicio (E9c, D46). Se entra desde el Dashboard. */
   TrabajoPorPrestador: undefined;
+  /** Registro de actividad (E17, D47). Se entra desde Perfil. */
+  RegistroDeActividad: undefined;
   Avisos: undefined;
 };
