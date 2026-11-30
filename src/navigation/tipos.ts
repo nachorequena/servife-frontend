@@ -14,6 +14,8 @@ export type AccesoParams = {
   Registro: undefined;
   Recuperar: undefined;
   Restablecer: { email: string };
+  /** Verificar el correo (A15, D49). aviso: lo que se muestra en Ingresar al terminar. */
+  VerificarCorreo: { email: string; aviso?: string };
 };
 
 export type ClienteTabsParams = {

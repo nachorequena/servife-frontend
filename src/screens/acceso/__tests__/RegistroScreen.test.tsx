@@ -69,6 +69,18 @@ describe('RegistroScreen', () => {
     expect(await screen.findByText('No pudimos cargar los servicios. Probá de nuevo.')).toBeTruthy();
   });
 
+  it('si falta verificar el correo sigue a Verificar correo (D49)', async () => {
+    mockRegistrar.mockResolvedValue({ correoVerificado: false });
+    await montar();
+    const usuario = await completar();
+    await usuario.press(screen.getByRole('button', { name: 'Crear cuenta' }));
+    expect(navigation.navigate).toHaveBeenCalledWith('VerificarCorreo', {
+      email: expect.any(String),
+      aviso: 'Cuenta creada. Ingresá con tu correo.',
+    });
+    expect(navigation.popTo).not.toHaveBeenCalled();
+  });
+
   it('contraseñas distintas no llaman a registrar', async () => {
     await montar();
     const usuario = await completar('Clave123', 'Otra1234');

@@ -6,7 +6,9 @@ import {
   iniciarSesion,
   obtenerSesion,
   recuperarContrasenia,
+  reenviarCodigoDeVerificacion,
   registrar,
+  verificarCorreo,
 } from '../identidad';
 import { guardarTokens } from '../tokens';
 
@@ -104,6 +106,17 @@ describe('API de identidad', () => {
     expect(url).toMatch(/\/usuarios\/me\/password$/);
     expect(init.method).toBe('PATCH');
     expect(init.headers.Authorization).toBe('Bearer access-1');
+  });
+
+  it('A15 y A16: verificar y reenviar van por POST sin Authorization', async () => {
+    fetchMock.mockResolvedValue(respuesta(204));
+
+    await verificarCorreo({ email: 'a@b.com', codigo: '123456' });
+    await reenviarCodigoDeVerificacion({ email: 'a@b.com' });
+
+    expect(fetchMock.mock.calls[0][0]).toContain('/auth/verificar');
+    expect(fetchMock.mock.calls[1][0]).toContain('/auth/verificar/reenviar');
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
   });
 
   it('recuperarContrasenia: POST /auth/recuperar sin Authorization', async () => {
