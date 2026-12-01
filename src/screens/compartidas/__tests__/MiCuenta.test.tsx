@@ -8,11 +8,6 @@ import { PerfilPropioScreen } from '../../prestador/PerfilPropioScreen';
 import { MiCuenta } from '../MiCuenta';
 
 jest.mock('../../prestador/MiServicio', () => ({ MiServicio: () => null }));
-const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({
-  ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: mockNavigate }),
-}));
 // Mis direcciones tiene su propio test; acá solo importa que aparezca para el cliente.
 jest.mock('../../cliente/MisDirecciones', () => ({
   MisDirecciones: () => require('react').createElement(require('react-native').Text, null, 'Mis direcciones'),
@@ -251,13 +246,6 @@ describe('pantallas de perfil', () => {
     expect(screen.getByLabelText('Nombre y apellido')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Cerrar sesión' })).toHaveLength(1);
     expect(screen.queryByText(/Endpoints:/)).toBeNull();
-  });
-
-  it('el gestor entra al registro de actividad desde su perfil', async () => {
-    mockUsuario = { ...cliente, rol: 'GESTOR' };
-    await render(<PerfilGestorScreen />);
-    await userEvent.setup().press(screen.getByRole('button', { name: 'Ver registro de actividad' }));
-    expect(mockNavigate).toHaveBeenCalledWith('RegistroDeActividad');
   });
 
   it('el prestador muestra Mi cuenta, con un solo Cerrar sesión', async () => {

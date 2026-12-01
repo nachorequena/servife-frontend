@@ -250,9 +250,39 @@ export interface RegistroDeAuditoria {
   actorNombre: string | null;
 }
 
-/** E17 · GET /admin/auditoria · CU12 · Gestor. Lo más nuevo primero, paginado (D47). Sin accion, todas. */
-export const listarAuditoria = (filtro: { accion?: AccionDeAuditoria } = {}, pagina: ParametrosDePagina = {}) =>
+/**
+ * Filtros de E17, todos opcionales (D47, D50): acción, rol y nombre de quien la hizo (texto, hasta 120 caracteres) y
+ * rango de fechas "AAAA-MM-DD" en hora de Argentina.
+ */
+export interface FiltroDeAuditoria extends Periodo {
+  accion?: AccionDeAuditoria;
+  rol?: RolDeUsuario;
+  texto?: string;
+}
+
+/** E17 · GET /admin/auditoria · CU12 · Gestor. Lo más nuevo primero, paginado (D47). Sin filtros, todo. */
+export const listarAuditoria = (filtro: FiltroDeAuditoria = {}, pagina: ParametrosDePagina = {}) =>
   pedir<Pagina<RegistroDeAuditoria>>('/admin/auditoria', { consulta: { ...filtro, ...pagina } });
+
+/** Niveles de los logs técnicos (D50): solo advertencias y errores. */
+export type NivelDeLog = 'WARN' | 'ERROR';
+
+/** Un log técnico del backend (E18), ya saneado. secuencia es la clave; detalle, el stack trace o null. */
+export interface LogTecnico {
+  secuencia: number;
+  instante: string;
+  nivel: NivelDeLog;
+  logger: string | null;
+  mensaje: string | null;
+  detalle: string | null;
+}
+
+/**
+ * E18 · GET /admin/logs · D50 · Gestor. Advertencias y errores recientes del backend, lo más nuevo primero,
+ * paginado. Viven en memoria: se pierden al reiniciar la API. texto busca en mensaje y logger.
+ */
+export const listarLogsTecnicos = (filtro: { nivel?: NivelDeLog; texto?: string } = {}, pagina: ParametrosDePagina = {}) =>
+  pedir<Pagina<LogTecnico>>('/admin/logs', { consulta: { ...filtro, ...pagina } });
 
 /** Respuesta de E16. porCliente: los 5 clientes con más solicitudes; valoracionPromedio null si todavía no tiene. */
 export interface MetricasDePrestador {

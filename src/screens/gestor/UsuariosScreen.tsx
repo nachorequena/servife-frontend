@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
@@ -28,6 +28,7 @@ import {
   type TonoDeEtiqueta,
 } from '../../components';
 import { useListaPaginada } from '../../hooks/useListaPaginada';
+import { useTextoDiferido } from '../../hooks/useTextoDiferido';
 import type { NombreDeIcono } from '../../navigation/iconos';
 import type { GestorStackParams } from '../../navigation/tipos';
 import { useSesion } from '../../store/sesion';
@@ -38,8 +39,6 @@ import { TarjetasCargando } from './TarjetasCargando';
 /** Límites del backend: texto de E3 y motivo de E4. */
 const MAXIMO_TEXTO = 120;
 const MAXIMO_MOTIVO = 255;
-/** Espera entre la última tecla y la búsqueda. */
-const ESPERA_DE_BUSQUEDA_MS = 400;
 
 const ROLES: { etiqueta: string; valor: RolDeUsuario }[] = [
   { etiqueta: 'Clientes', valor: 'CLIENTE' },
@@ -76,7 +75,7 @@ export function UsuariosScreen() {
   const [rol, setRol] = useState<RolDeUsuario>();
   const [estado, setEstado] = useState<EstadoDeCuenta>();
   const [busqueda, setBusqueda] = useState('');
-  const [texto, setTexto] = useState<string>();
+  const texto = useTextoDiferido(busqueda);
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
   const [borrador, setBorrador] = useState<{ rol?: RolDeUsuario; estado?: EstadoDeCuenta }>({});
   const [menu, setMenu] = useState<UsuarioAdmin | null>(null);
@@ -84,13 +83,6 @@ export function UsuariosScreen() {
   const [motivo, setMotivo] = useState('');
   const [errorDeMotivo, setErrorDeMotivo] = useState<string>();
   const [enviando, setEnviando] = useState(false);
-
-  // La búsqueda se aplica sola un rato después de la última tecla.
-  useEffect(() => {
-    const limpio = busqueda.trim();
-    const temporizador = setTimeout(() => setTexto(limpio === '' ? undefined : limpio), ESPERA_DE_BUSQUEDA_MS);
-    return () => clearTimeout(temporizador);
-  }, [busqueda]);
 
   const cargarPagina = useCallback(
     (pagina: ParametrosDePagina) => listarUsuarios({ rol, estado, texto, ...pagina }),
@@ -117,7 +109,6 @@ export function UsuariosScreen() {
     setRol(undefined);
     setEstado(undefined);
     setBusqueda('');
-    setTexto(undefined);
   }
 
   function elegir(accion: Accion | 'EDITAR', u: UsuarioAdmin) {

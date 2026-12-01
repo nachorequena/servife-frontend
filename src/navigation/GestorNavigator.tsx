@@ -8,7 +8,7 @@ import { ExpedienteScreen } from '../screens/gestor/ExpedienteScreen';
 import { FormularioTipoServicio } from '../screens/gestor/FormularioTipoServicio';
 import { FormularioUsuario } from '../screens/gestor/FormularioUsuario';
 import { PerfilGestorScreen } from '../screens/gestor/PerfilGestorScreen';
-import { RegistroDeActividadScreen } from '../screens/gestor/RegistroDeActividadScreen';
+import { RegistrosScreen } from '../screens/gestor/RegistrosScreen';
 import { ServiciosScreen } from '../screens/gestor/ServiciosScreen';
 import { TrabajoPorPrestadorScreen } from '../screens/gestor/TrabajoPorPrestadorScreen';
 import { UsuariosScreen } from '../screens/gestor/UsuariosScreen';
@@ -23,8 +23,8 @@ const Stack = createNativeStackNavigator<GestorStackParams>();
 
 /**
  * Tabs del gestor. Las del prototipo de Figma son Dashboard, Validaciones y Perfil: D04 no las
- * enumera, están pendientes de confirmar (servife-ia/.ai/06-roadmap.md). "Usuarios" (CU12, CU15–17)
- * y "Servicios" (CU13) son provisorias: no tienen maqueta.
+ * enumera, están pendientes de confirmar (servife-ia/.ai/06-roadmap.md). "Usuarios" (CU12, CU15–17),
+ * "Servicios" (CU13) y "Registros" (actividad y logs técnicos, D50) son provisorias: no tienen maqueta.
  */
 function GestorTabs() {
   return (
@@ -33,6 +33,7 @@ function GestorTabs() {
       <Tab.Screen name="Validaciones" component={ValidacionesScreen} options={{ tabBarIcon: iconoDeTab('shield-checkmark') }} />
       <Tab.Screen name="Usuarios" component={UsuariosScreen} options={{ tabBarIcon: iconoDeTab('people') }} />
       <Tab.Screen name="Servicios" component={ServiciosScreen} options={{ tabBarIcon: iconoDeTab('construct') }} />
+      <Tab.Screen name="Registros" component={RegistrosScreen} options={{ tabBarIcon: iconoDeTab('document-text') }} />
       <Tab.Screen name="Perfil" component={PerfilGestorScreen} options={{ tabBarIcon: iconoDeTab('person') }} />
     </Tab.Navigator>
   );
@@ -52,7 +53,6 @@ export function GestorNavigator() {
       />
       <Stack.Screen name="Expediente" component={ExpedienteScreen} options={{ title: 'Expediente de validación' }} />
       <Stack.Screen name="TrabajoPorPrestador" component={TrabajoPorPrestadorScreen} options={{ title: 'Trabajo por prestador' }} />
-      <Stack.Screen name="RegistroDeActividad" component={RegistroDeActividadScreen} options={{ title: 'Registro de actividad' }} />
       <Stack.Screen name="Avisos" component={AvisosScreen} options={{ title: 'Avisos' }} />
     </Stack.Navigator>
   );
